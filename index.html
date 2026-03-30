@@ -1,0 +1,1594 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yordamchi Mutaxassis: Ma’lumotlar bazasi</title>
+    <style>
+/* Sodda, bolalarga tushunarli dizayn */
+:root {
+  --bg1: #f7fbff;
+  --bg2: #eef6ff;
+  --card: #ffffff;
+  --text: #102a43;
+  --muted: #4b6b85;
+  --primary: #2563eb;
+  --primary2: #1d4ed8;
+  --accent: #f59e0b;
+  --good: #16a34a;
+  --bad: #dc2626;
+  --border: rgba(16, 42, 67, 0.12);
+  --shadow: 0 10px 30px rgba(16, 42, 67, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+    Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  color: var(--text);
+  background: radial-gradient(1000px 600px at 20% -10%, var(--bg2), transparent),
+    radial-gradient(900px 700px at 100% 0%, #e0f2fe, transparent), linear-gradient(var(--bg1), #ffffff);
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 14px 26px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #dbeafe, #eff6ff);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  font-size: 20px;
+}
+
+.title {
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.progress {
+  min-width: 200px;
+}
+
+.progressLabel {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  text-align: right;
+}
+
+.progressBar {
+  height: 10px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(16, 42, 67, 0.08);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  width: 25%;
+  background: linear-gradient(90deg, var(--primary), #60a5fa);
+  border-radius: 999px;
+  transition: width 240ms ease;
+}
+
+.main {
+  margin-top: 14px;
+}
+
+.stage {
+  animation: fadeIn 240ms ease both;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+}
+
+.stageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.miniBadge {
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.12);
+  color: #92400e;
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 0.9fr;
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+  .progress {
+    min-width: 160px;
+  }
+}
+
+.h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.areaTitle {
+  font-weight: 800;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.areaTitle.small {
+  margin-bottom: 4px;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+.cardArea {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(37, 99, 235, 0.04);
+  border: 1px dashed rgba(37, 99, 235, 0.22);
+}
+
+.dropArea {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(16, 185, 129, 0.04);
+  border: 1px dashed rgba(16, 185, 129, 0.25);
+}
+
+.dropAreaBig {
+  border-style: solid;
+  border-color: rgba(37, 99, 235, 0.18);
+}
+
+.dropTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.emptyText {
+  font-size: 12px;
+  color: rgba(16, 42, 67, 0.45);
+}
+
+.draggables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 72px;
+}
+
+.draggable {
+  user-select: none;
+  cursor: grab;
+  background: linear-gradient(180deg, #ffffff, #f1f7ff);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 14px;
+  padding: 10px 12px;
+  width: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.06);
+}
+
+.draggable:active {
+  cursor: grabbing;
+}
+
+.dragLeft {
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.dragTag {
+  font-size: 12px;
+  color: #1d4ed8;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  white-space: nowrap;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 48px;
+}
+
+.chip {
+  background: rgba(37, 99, 235, 0.09);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  border-radius: 999px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  cursor: default;
+}
+
+.chip .chipText {
+  font-weight: 800;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip .chipX {
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(16, 42, 67, 0.12);
+  background: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: rgba(16, 42, 67, 0.7);
+}
+
+.bottomActions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  border: 1px solid rgba(16, 42, 67, 0.14);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 10px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: linear-gradient(180deg, var(--primary), var(--primary2));
+  border: 1px solid rgba(29, 78, 216, 0.55);
+  color: #fff;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.explainBar {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  color: #7c2d12;
+  font-size: 13px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fieldInput label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+
+.fieldInput input {
+  width: 100%;
+  padding: 10px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(16, 42, 67, 0.16);
+  background: rgba(255, 255, 255, 0.75);
+  outline: none;
+}
+
+.fieldInput input:focus {
+  border-color: rgba(37, 99, 235, 0.5);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.customBox {
+  margin-top: 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  background: rgba(245, 158, 11, 0.08);
+  padding: 12px;
+}
+
+.customTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.customForm {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.customForm input {
+  flex: 1;
+  border-radius: 12px;
+  border: 1px solid rgba(16, 42, 67, 0.16);
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.75);
+  outline: none;
+}
+
+.customForm input:focus {
+  border-color: rgba(245, 158, 11, 0.55);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
+}
+
+.trashArea {
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px dashed rgba(220, 38, 38, 0.25);
+  background: rgba(220, 38, 38, 0.04);
+}
+
+.trashTop {
+  margin-bottom: 10px;
+}
+
+.trashBox {
+  width: 100%;
+  height: 92px;
+  border-radius: 18px;
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+}
+
+.trashFoot {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.shake {
+  animation: shake 220ms ease-in-out 1;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-5px);
+  }
+  60% {
+    transform: translateX(5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.tableWrap {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(16, 42, 67, 0.14);
+  border-radius: 16px;
+  padding: 10px;
+  overflow: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 560px;
+}
+
+th,
+td {
+  border: 1px solid rgba(16, 42, 67, 0.12);
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 13px;
+}
+
+thead th {
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.summaryBox {
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.summaryRow {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.summaryKey {
+  width: 88px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.summaryVal {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.callout {
+  margin-top: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(16, 42, 67, 0.14);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 12px;
+}
+
+.codeBox {
+  margin-top: 10px;
+  background: rgba(16, 42, 67, 0.04);
+  border: 1px solid rgba(16, 42, 67, 0.12);
+  border-radius: 16px;
+  padding: 12px;
+  overflow: auto;
+  max-height: 260px;
+}
+
+pre {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #0b2545;
+  white-space: pre;
+}
+
+.tips {
+  margin-top: 10px;
+  background: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(16, 185, 129, 0.18);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.tipsTitle {
+  font-weight: 900;
+  color: #0f5132;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+#learnedText,
+#tipsText {
+  white-space: pre-line;
+  line-height: 1.45;
+}
+
+.footer {
+  margin-top: 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.introPanel {
+  padding: 16px;
+}
+
+.grid2 .dropArea {
+  min-height: 320px;
+}
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">🧑‍💻</div>
+          <div>
+            <div class="title">Yordamchi Mutaxassis</div>
+            <div class="subtitle">Ma’lumotlar bazasi: maqsad + maydon</div>
+          </div>
+        </div>
+        <div class="progress">
+          <div class="progressLabel" id="progressLabel">1/4 bosqich</div>
+          <div class="progressBar" aria-hidden="true">
+            <div class="progressFill" id="progressFill"></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <!-- STAGE 0 -->
+        <section class="stage" id="stage0">
+          <div class="panel introPanel">
+            <h2 class="h2">Vazifani tanlang</h2>
+            <p class="p">
+              Siz «Yordamchi mutaxassis» rolidansiz. Har bir joy uchun ma’lumotlar bazasini
+              tuzamiz: <b>maqsadni aniqlaymiz</b> va <b>maydon tanlaymiz</b>.
+            </p>
+            <div class="grid2">
+              <div class="cardArea">
+                <div class="areaTitle">Joylar (sudrab olib kiring)</div>
+                <div class="hint">
+                  Maslahat: chap tomondan kartani sudrang va o‘ng tomondagi joyga tashlang.
+                </div>
+                <div class="draggables" id="locationList" aria-label="Joy kartalari"></div>
+              </div>
+              <div class="dropArea" id="locationDrop" aria-label="Vazifa joyi">
+                <div class="dropTop">
+                  <div class="areaTitle">Vazifa joyi</div>
+                  <div class="emptyText">Bu yerga tashlang...</div>
+                </div>
+                <div class="chipRow" id="locationChipRow"></div>
+                <div class="bottomActions">
+                  <button class="btn primary" id="startFromStage0Btn" type="button" disabled>
+                    Boshlash
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 1 -->
+        <section class="stage hidden" id="stage1">
+          <div class="panel">
+            <div class="stageHeader">
+              <div>
+                <h2 class="h2">1-bosqich: Maqsadni aniqlash</h2>
+                <p class="p" id="situationText"></p>
+              </div>
+              <div class="miniBadge">Drag-and-drop</div>
+            </div>
+
+            <div class="grid2">
+              <div class="cardArea">
+                <div class="areaTitle">Nima uchun baza kerak? (kartalar)</div>
+                <div class="hint">2-3 ta maqsadni tanlang. Noto‘g‘rilarini tanlamasangiz ham bo‘ladi.</div>
+                <div class="draggables" id="purposeList" aria-label="Maqsad kartalari"></div>
+              </div>
+              <div class="dropArea" id="purposeDrop" aria-label="Tanlangan maqsadlar">
+                <div class="dropTop">
+                  <div class="areaTitle">Sizning maqsadingiz</div>
+                  <div class="emptyText" id="purposeEmptyText">Bu yerga tashlang...</div>
+                </div>
+                <div class="chipRow" id="selectedPurposeChips"></div>
+
+                <div class="bottomActions">
+                  <button class="btn primary" id="toStage2Btn" type="button" disabled>
+                    2-bosqichga o‘tish
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="explainBar" id="explain1">
+              <b>Tushuntirish:</b> Maqsad aniq bo‘lsa, qaysi ma’lumotlar kerakligi ravshan bo‘ladi.
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 2 -->
+        <section class="stage hidden" id="stage2">
+          <div class="panel">
+            <div class="stageHeader">
+              <div>
+                <h2 class="h2">2-bosqich: Maydon tanlash</h2>
+                <p class="p">Maydonlar — jadval ustunlari. Har maydon bitta turdagi ma’lumotni saqlaydi.</p>
+              </div>
+              <div class="miniBadge">Mos keladigan maydonlarni toping</div>
+            </div>
+
+            <div class="grid3">
+              <div class="cardArea">
+                <div class="areaTitle">Maydonlar (sudrab olib kiring)</div>
+                <div class="hint">Noto‘g‘ri (masalan: “rang”, “ob-havo”) bo‘lishi mumkin. Keraksizini tashlamang yoki olib tashlang.</div>
+                <div class="draggables" id="fieldList" aria-label="Maydon kartalari"></div>
+              </div>
+
+              <div class="dropArea dropAreaBig" id="fieldDrop" aria-label="Tanlangan maydonlar">
+                <div class="dropTop">
+                  <div class="areaTitle">Jadval maydonlari</div>
+                  <div class="emptyText" id="fieldEmptyText">Bu yerga tashlang...</div>
+                </div>
+                <div class="chipRow" id="selectedFieldChips"></div>
+
+                <div class="customBox" aria-label="Yangi maydon qo‘shish">
+                  <div class="customTop">
+                    <div class="areaTitle small">Yangi maydon</div>
+                    <div class="hint" style="margin-top: -2px;">Masalan: <code>Janr</code></div>
+                  </div>
+                  <div class="customForm">
+                    <input id="customFieldInput" type="text" placeholder="Maydon nomini yozing..." maxlength="24" />
+                    <button class="btn" id="addCustomFieldBtn" type="button" disabled>Qo‘shish</button>
+                  </div>
+                </div>
+
+                <div class="bottomActions">
+                  <button class="btn primary" id="toStage3Btn" type="button" disabled>
+                    3-bosqichga o‘tish
+                  </button>
+                </div>
+              </div>
+
+              <div class="trashArea" id="trashZone" aria-label="Kerak bo‘lmaganlarni olib tashlang">
+                <div class="trashTop">
+                  <div class="areaTitle">Olib tashlash</div>
+                  <div class="hint">X yoki sudrab tashlang.</div>
+                </div>
+                <div class="trashBox">🗑️</div>
+                <div class="trashFoot" id="trashTip">
+                  Agar keraksiz maydon tanlasangiz, bu joyga tashlang.
+                </div>
+              </div>
+            </div>
+
+            <div class="explainBar" id="explain2">
+              <b>Tushuntirish:</b> To‘g‘ri maydon tanlasangiz, keyin ma’lumot qo‘shish oson bo‘ladi.
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 3 -->
+        <section class="stage hidden" id="stage3">
+          <div class="panel">
+            <div class="stageHeader">
+              <div>
+                <h2 class="h2">3-bosqich: Oddiy baza yaratish</h2>
+                <p class="p" id="stage3Text">Jadval tayyor. Endi bir nechta ma’lumot qo‘shib ko‘ramiz.</p>
+              </div>
+              <div class="miniBadge">Dinamik jadval</div>
+            </div>
+
+            <div class="grid2">
+              <div class="cardArea">
+                <div class="areaTitle">Ma’lumot qo‘shish</div>
+                <div class="hint" id="rowsHint">Kamida 2 ta qator qo‘shing.</div>
+
+                <div class="formGrid" id="rowForm"></div>
+
+                <div class="bottomActions">
+                  <button class="btn primary" id="addRowBtn" type="button" disabled>Qo‘shish</button>
+                  <button class="btn" id="clearRowsBtn" type="button">Qatorlarni tozalash</button>
+                </div>
+              </div>
+
+              <div class="dropArea dropAreaBig" aria-label="Jadval preview">
+                <div class="dropTop">
+                  <div class="areaTitle">Jadval preview</div>
+                  <div class="emptyText" id="tableEmptyText">Hali ma’lumot yo‘q...</div>
+                </div>
+                <div class="tableWrap">
+                  <table id="dbTable">
+                    <thead></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="bottomActions">
+                  <button class="btn primary" id="toStage4Btn" type="button" disabled>
+                    Natijani ko‘rish
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="explainBar" id="explain3">
+              <b>Tushuntirish:</b> Jadval — tanlangan maydonlardan “so‘rov” va “hisob” uchun asos bo‘ladi.
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 4 -->
+        <section class="stage hidden" id="stage4">
+          <div class="panel">
+            <div class="stageHeader">
+              <div>
+                <h2 class="h2">4-bosqich: Natija</h2>
+                <p class="p" id="finalTitle">Ajoyib! Siz o‘rgandingiz.</p>
+              </div>
+              <div class="miniBadge">Xulosa</div>
+            </div>
+
+            <div class="grid2">
+              <div class="cardArea">
+                <div class="areaTitle">Siz nima qildingiz?</div>
+                <div class="summaryBox">
+                  <div class="summaryRow">
+                    <div class="summaryKey">Joy:</div>
+                    <div class="summaryVal" id="summaryLocation"></div>
+                  </div>
+                  <div class="summaryRow">
+                    <div class="summaryKey">Maqsadlar:</div>
+                    <div class="summaryVal" id="summaryPurpose"></div>
+                  </div>
+                  <div class="summaryRow">
+                    <div class="summaryKey">Maydonlar:</div>
+                    <div class="summaryVal" id="summaryFields"></div>
+                  </div>
+                  <div class="summaryRow">
+                    <div class="summaryKey">Qatorlar:</div>
+                    <div class="summaryVal" id="summaryRows"></div>
+                  </div>
+                </div>
+
+                <div class="callout">
+                  <b>Qisqa xulosa:</b>
+                  <div id="learnedText"></div>
+                </div>
+
+                <div class="bottomActions">
+                  <button class="btn primary" id="nextLocationBtn" type="button">
+                    Keyingi joy
+                  </button>
+                  <button class="btn" id="restartBtn" type="button">
+                    Boshidan
+                  </button>
+                </div>
+              </div>
+
+              <div class="dropArea dropAreaBig">
+                <div class="dropTop">
+                  <div class="areaTitle">Oddiy SQL (namuna)</div>
+                  <div class="emptyText">Qanday o‘ylashni ko‘rsatadi</div>
+                </div>
+                <div class="codeBox">
+                  <pre id="sqlSnippet"></pre>
+                </div>
+                <div class="tips">
+                  <div class="tipsTitle">Kichik maslahat</div>
+                  <div class="tipsText" id="tipsText"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footerNote">
+          Drag-and-drop bilan o‘ynang. JavaScript jadvalni o‘zi yasaydi.
+        </div>
+      </footer>
+    </div>
+
+    <script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+
+  const state = {
+    locationIndex: 0,
+    selectedPurposeIds: [],
+    selectedFields: [], // { id, label, key, sqlType, isCustom }
+    rows: [],
+  };
+
+  const scenarios = [
+    {
+      key: "kutubxona",
+      name: "Kutubxona",
+      situation: "Kutubxonada kitoblarni tartibga solish kerak",
+      purposeCards: [
+        { id: "count_books", label: "Kitoblar sonini hisoblash", recommended: true, tag: "Hisob" },
+        { id: "search_books", label: "Qidirish va tez topish", recommended: true, tag: "Qidirish" },
+        { id: "sort_by_author", label: "Muallif bo‘yicha tartiblash", recommended: true, tag: "Tartib" },
+        { id: "weather", label: "Ob-havoni kuzatish", recommended: false, tag: "Keraksiz" },
+        { id: "colors", label: "Ranglarni eslab qolish", recommended: false, tag: "Keraksiz" },
+      ],
+      recommendedPurposeIds: ["count_books", "search_books", "sort_by_author"],
+      fieldCards: [
+        { id: "id", label: "ID", key: "id", sqlType: "INT", recommended: true },
+        { id: "title", label: "Kitob nomi", key: "kitob_nomi", sqlType: "TEXT", recommended: true },
+        { id: "author", label: "Muallif", key: "muallif", sqlType: "TEXT", recommended: true },
+        { id: "year", label: "Yil", key: "yil", sqlType: "INT", recommended: true },
+        { id: "color", label: "Rang", key: "rang", sqlType: "TEXT", recommended: false },
+        { id: "weather", label: "Ob-havo", key: "ob_havo", sqlType: "TEXT", recommended: false },
+      ],
+      recommendedFieldIds: ["id", "title", "author", "year"],
+      customFieldPlaceholder: "Masalan: Janr",
+      tips: [
+        "Maydon (ustun) faqat bitta turdagi ma’lumotni saqlaydi.",
+        "Maqsad aniq bo‘lsa, qaysi maydon kerakligi osonroq topiladi.",
+      ],
+    },
+    {
+      key: "maktab",
+      name: "Maktab",
+      situation: "Maktabda o‘quvchilar baholari va darslarni tartibga solish kerak",
+      purposeCards: [
+        { id: "grades", label: "Baholarni yozib borish", recommended: true, tag: "Bahо" },
+        { id: "find_student", label: "O‘quvchini tez topish", recommended: true, tag: "Topish" },
+        { id: "by_subject", label: "Fan bo‘yicha ko‘rsatkichlarni ko‘rish", recommended: true, tag: "Ko‘rish" },
+        { id: "music", label: "Musiqa tinglash ro‘yxati", recommended: false, tag: "Keraksiz" },
+        { id: "weather", label: "Ob-havoni kuzatish", recommended: false, tag: "Keraksiz" },
+      ],
+      recommendedPurposeIds: ["grades", "find_student", "by_subject"],
+      fieldCards: [
+        { id: "id", label: "ID", key: "id", sqlType: "INT", recommended: true },
+        { id: "student", label: "O‘quvchi", key: "oq_quvchi", sqlType: "TEXT", recommended: true },
+        { id: "class", label: "Sinf", key: "sinf", sqlType: "TEXT", recommended: true },
+        { id: "subject", label: "Fan", key: "fan", sqlType: "TEXT", recommended: true },
+        { id: "grade", label: "Baho", key: "baho", sqlType: "INT", recommended: true },
+        { id: "speed", label: "Tezlik", key: "tezlik", sqlType: "INT", recommended: false },
+      ],
+      recommendedFieldIds: ["id", "student", "class", "subject", "grade"],
+      customFieldPlaceholder: "Masalan: O‘qituvchi",
+      tips: [
+        "Baho qatori fan va o‘quvchi bilan bog‘lanishi kerak.",
+        "Keraksiz maydon qo‘shsangiz, uni keyin olib tashlashingiz mumkin.",
+      ],
+    },
+    {
+      key: "dokon",
+      name: "Do‘kon",
+      situation: "Do‘konda mahsulotlar narxi va zaxirasini boshqarish kerak",
+      purposeCards: [
+        { id: "inventory", label: "Zaxirani nazorat qilish", recommended: true, tag: "Zaxira" },
+        { id: "pricing", label: "Narxni aniq hisoblash", recommended: true, tag: "Narx" },
+        { id: "find_product", label: "Mahsulotni tez topish", recommended: true, tag: "Topish" },
+        { id: "books", label: "Kitoblarni tartibga solish", recommended: false, tag: "Keraksiz" },
+        { id: "weather", label: "Ob-havoni kuzatish", recommended: false, tag: "Keraksiz" },
+      ],
+      recommendedPurposeIds: ["inventory", "pricing", "find_product"],
+      fieldCards: [
+        { id: "id", label: "ID", key: "id", sqlType: "INT", recommended: true },
+        { id: "name", label: "Mahsulot nomi", key: "mahsulot_nomi", sqlType: "TEXT", recommended: true },
+        { id: "price", label: "Narx", key: "narx", sqlType: "INT", recommended: true },
+        { id: "qty", label: "Soni (zaxira)", key: "soni", sqlType: "INT", recommended: true },
+        { id: "provider", label: "Yetkazib beruvchi", key: "yetkazib_beruvchi", sqlType: "TEXT", recommended: true },
+        { id: "author", label: "Muallif", key: "muallif", sqlType: "TEXT", recommended: false },
+      ],
+      recommendedFieldIds: ["id", "name", "price", "qty", "provider"],
+      customFieldPlaceholder: "Masalan: Kategoriya",
+      tips: [
+        "Zaxira soni doimo yangilanib turadi.",
+        "Maydonlar to‘g‘ri tanlansa, jadvaldan foydalanish oson bo‘ladi.",
+      ],
+    },
+  ];
+
+  function getScenario() {
+    return scenarios[state.locationIndex];
+  }
+
+  function safeKeyFromLabel(label) {
+    const s = String(label || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "");
+    return s || "maydon";
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  function updateProgress(stageNumber) {
+    const total = 4;
+    const fill = stageNumber <= 0 ? 0 : Math.round((stageNumber / total) * 100);
+    $("progressLabel").textContent = `${stageNumber}/4 bosqich`;
+    $("progressFill").style.width = `${fill}%`;
+  }
+
+  function showStage(stageNumber) {
+    const map = { 0: "stage0", 1: "stage1", 2: "stage2", 3: "stage3", 4: "stage4" };
+    for (let i = 0; i <= 4; i++) $(map[i]).classList.toggle("hidden", i !== stageNumber);
+    updateProgress(stageNumber);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetRound() {
+    state.selectedPurposeIds = [];
+    state.selectedFields = [];
+    state.rows = [];
+  }
+
+  function setLocationChip() {
+    const row = $("locationChipRow");
+    row.innerHTML = "";
+    const chip = document.createElement("div");
+    chip.className = "chip";
+    chip.style.background = "rgba(16,185,129,0.10)";
+    chip.style.borderColor = "rgba(16,185,129,0.25)";
+    chip.innerHTML = `<div class="chipText">Joy: ${escapeHtml(getScenario().name)}</div>`;
+    row.appendChild(chip);
+  }
+
+  function createLocationDraggable(location) {
+    const el = document.createElement("div");
+    el.className = "draggable";
+    el.draggable = true;
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", `${location.name} kartasi`);
+    const badge = location.key === "kutubxona" ? "★" : "⛳";
+    el.innerHTML = `
+      <div class="dragLeft">${escapeHtml(location.name)}</div>
+      <div class="dragTag">${badge}</div>
+    `;
+    el.addEventListener("dragstart", (e) => {
+      e.dataTransfer.setData(
+        "text/plain",
+        JSON.stringify({ type: "location", key: location.key })
+      );
+      e.dataTransfer.effectAllowed = "move";
+    });
+    return el;
+  }
+
+  function renderPurposeCards() {
+    const { purposeCards } = getScenario();
+    const list = $("purposeList");
+    list.innerHTML = "";
+    state.selectedPurposeIds.forEach((id) => void id);
+
+    purposeCards.forEach((card) => {
+      if (state.selectedPurposeIds.includes(card.id)) return;
+
+      const el = document.createElement("div");
+      el.className = "draggable";
+      el.draggable = true;
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", `Maqsad: ${card.label}`);
+      el.innerHTML = `
+        <div class="dragLeft">${escapeHtml(card.label)}</div>
+        <div class="dragTag">${card.recommended ? "★" : card.tag}</div>
+      `;
+
+      el.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData(
+          "text/plain",
+          JSON.stringify({ type: "purposeCard", id: card.id })
+        );
+        e.dataTransfer.effectAllowed = "copy";
+      });
+
+      list.appendChild(el);
+    });
+  }
+
+  function renderPurposeChips() {
+    const row = $("selectedPurposeChips");
+    row.innerHTML = "";
+
+    if (state.selectedPurposeIds.length === 0) {
+      $("purposeEmptyText").style.display = "block";
+    } else {
+      $("purposeEmptyText").style.display = "none";
+    }
+
+    const cardsById = new Map(getScenario().purposeCards.map((c) => [c.id, c]));
+    state.selectedPurposeIds.forEach((id) => {
+      const card = cardsById.get(id);
+      const chip = document.createElement("div");
+      chip.className = "chip";
+
+      chip.style.background = card?.recommended ? "rgba(22,163,74,0.10)" : "rgba(37,99,235,0.09)";
+      chip.style.borderColor = card?.recommended ? "rgba(22,163,74,0.25)" : "rgba(37,99,235,0.22)";
+
+      chip.innerHTML = `
+        <div class="chipText">${escapeHtml(card?.label || id)}</div>
+        <div class="chipX" role="button" aria-label="Olib tashlash">×</div>
+      `;
+      chip.querySelector(".chipX").addEventListener("click", () => {
+        state.selectedPurposeIds = state.selectedPurposeIds.filter((x) => x !== id);
+        renderPurposeChips();
+        renderPurposeCards();
+        updateStageButtons();
+      });
+      row.appendChild(chip);
+    });
+  }
+
+  function addPurposeFromDrag(purposeId) {
+    if (state.selectedPurposeIds.includes(purposeId)) return;
+    state.selectedPurposeIds.push(purposeId);
+    renderPurposeChips();
+    renderPurposeCards();
+    updateStageButtons();
+  }
+
+  function createSelectableChip({ label, payload, draggable = true }) {
+    const chip = document.createElement("div");
+    chip.className = "chip";
+    chip.draggable = draggable;
+    chip.setAttribute("aria-label", label);
+    chip.innerHTML = `
+      <div class="chipText">${escapeHtml(label)}</div>
+      <div class="chipX" role="button" aria-label="Olib tashlash">×</div>
+    `;
+
+    chip.addEventListener("dragstart", (e) => {
+      if (!payload) return;
+      e.dataTransfer.setData("text/plain", JSON.stringify(payload));
+      e.dataTransfer.effectAllowed = "move";
+    });
+
+    chip.querySelector(".chipX").addEventListener("click", () => {
+      if (payload?.kind === "selectedField") {
+        removeFieldById(payload.fieldId);
+      }
+    });
+
+    return chip;
+  }
+
+  function renderFieldCards() {
+    const { fieldCards } = getScenario();
+    const list = $("fieldList");
+    list.innerHTML = "";
+
+    const selectedKeys = new Set(state.selectedFields.map((f) => f.id));
+
+    fieldCards.forEach((card) => {
+      if (selectedKeys.has(card.id)) return;
+
+      const el = document.createElement("div");
+      el.className = "draggable";
+      el.draggable = true;
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", `Maydon: ${card.label}`);
+
+      el.innerHTML = `
+        <div class="dragLeft">${escapeHtml(card.label)}</div>
+        <div class="dragTag">${card.recommended ? "★" : card.label === "Rang" || card.label.includes("Ob") ? "Keraksiz" : card.recommended ? "★" : "Noto‘g‘ri"}</div>
+      `;
+
+      el.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData(
+          "text/plain",
+          JSON.stringify({ type: "fieldCard", fieldId: card.id })
+        );
+        e.dataTransfer.effectAllowed = "copy";
+      });
+
+      list.appendChild(el);
+    });
+  }
+
+  function renderFieldChips() {
+    const row = $("selectedFieldChips");
+    row.innerHTML = "";
+
+    $("fieldEmptyText").style.display = state.selectedFields.length ? "none" : "block";
+
+    state.selectedFields.forEach((field) => {
+      const chip = createSelectableChip({
+        label: field.label,
+        payload: { kind: "selectedField", fieldId: field.id },
+        draggable: true,
+      });
+      row.appendChild(chip);
+    });
+  }
+
+  function addFieldFromDrag(fieldId) {
+    const scenario = getScenario();
+    const existing = state.selectedFields.some((f) => f.id === fieldId);
+    if (existing) return;
+
+    const card = scenario.fieldCards.find((c) => c.id === fieldId);
+    if (!card) return;
+
+    state.selectedFields.push({
+      id: card.id,
+      label: card.label,
+      key: card.key,
+      sqlType: card.sqlType || "TEXT",
+      isCustom: false,
+    });
+
+    renderFieldChips();
+    renderFieldCards();
+    updateStageButtons();
+  }
+
+  function removeFieldById(fieldId) {
+    state.selectedFields = state.selectedFields.filter((f) => f.id !== fieldId);
+    renderFieldChips();
+    renderFieldCards();
+    updateStageButtons();
+  }
+
+  function renderCustomFieldButtonState() {
+    const input = $("customFieldInput");
+    const btn = $("addCustomFieldBtn");
+    btn.disabled = !(input.value.trim().length >= 2);
+  }
+
+  function addCustomField() {
+    const input = $("customFieldInput");
+    const name = input.value.trim();
+    if (name.length < 2) return;
+
+    const safe = safeKeyFromLabel(name);
+    const id = `custom_${safe}_${Date.now().toString(36)}`;
+
+    state.selectedFields.push({
+      id,
+      label: name,
+      key: safe,
+      sqlType: "TEXT",
+      isCustom: true,
+    });
+
+    input.value = "";
+    $("addCustomFieldBtn").disabled = true;
+    renderFieldChips();
+    renderFieldCards();
+    updateStageButtons();
+  }
+
+  function updateStageButtons() {
+    $("toStage2Btn").disabled = !(state.selectedPurposeIds.length >= 2);
+    $("toStage3Btn").disabled = !(state.selectedFields.length >= 2);
+    $("addRowBtn").disabled = state.selectedFields.length < 1;
+    $("toStage4Btn").disabled = state.rows.length < 2;
+  }
+
+  function showSituationAndStage1() {
+    const scenario = getScenario();
+    $("situationText").textContent = scenario.situation;
+    resetRound();
+    renderPurposeCards();
+    renderPurposeChips();
+    $("customFieldInput").placeholder = scenario.customFieldPlaceholder || "Maydon nomini yozing...";
+    $("customFieldInput").value = "";
+    $("addCustomFieldBtn").disabled = true;
+    updateStageButtons();
+    showStage(1);
+  }
+
+  function stage2Start() {
+    renderFieldCards();
+    renderFieldChips();
+    updateStageButtons();
+    showStage(2);
+  }
+
+  function stage3Start() {
+    state.rows = [];
+    renderRowForm();
+    renderTable();
+    updateStageButtons();
+    showStage(3);
+  }
+
+  function renderRowForm() {
+    const form = $("rowForm");
+    form.innerHTML = "";
+    const fields = state.selectedFields;
+
+    fields.forEach((field) => {
+      const wrap = document.createElement("div");
+      wrap.className = "fieldInput";
+      const input = document.createElement("input");
+      input.type = "text";
+      input.maxLength = 40;
+      input.id = `row_${field.id}`;
+      input.dataset.key = field.key;
+      input.placeholder = field.sqlType === "INT" ? "son..." : "matn...";
+      input.setAttribute("aria-label", field.label);
+
+      const label = document.createElement("label");
+      label.setAttribute("for", input.id);
+      label.textContent = field.label;
+
+      wrap.appendChild(label);
+      wrap.appendChild(input);
+      form.appendChild(wrap);
+    });
+    $("rowsHint").textContent = `Kamida 2 ta qator qo‘shing (maydonlar: ${fields.length}).`;
+    $("addRowBtn").disabled = fields.length < 1;
+  }
+
+  function addRow() {
+    const row = {};
+    let hasAny = false;
+
+    state.selectedFields.forEach((field) => {
+      const input = $(`row_${field.id}`);
+      const value = input ? input.value.trim() : "";
+      row[field.key] = value;
+      if (value) hasAny = true;
+    });
+
+    if (!hasAny) {
+      $("rowsHint").textContent = "Iltimos, kamida bitta maydonga qiymat kiriting.";
+      return;
+    }
+
+    state.rows.push(row);
+    state.selectedFields.forEach((field) => {
+      const input = $(`row_${field.id}`);
+      if (input) input.value = "";
+    });
+
+    renderTable();
+    $("rowsHint").textContent =
+      state.rows.length < 2 ? `Yana ${2 - state.rows.length} ta qator qo‘shing.` : "Ajoyib! Endi natijani ko‘rishingiz mumkin.";
+    updateStageButtons();
+  }
+
+  function renderTable() {
+    const thead = $("dbTable").querySelector("thead");
+    const tbody = $("dbTable").querySelector("tbody");
+    thead.innerHTML = "";
+    tbody.innerHTML = "";
+
+    if (state.rows.length === 0) {
+      $("tableEmptyText").style.display = "block";
+      return;
+    }
+    $("tableEmptyText").style.display = "none";
+
+    const trHead = document.createElement("tr");
+    state.selectedFields.forEach((field) => {
+      const th = document.createElement("th");
+      th.textContent = field.label;
+      trHead.appendChild(th);
+    });
+    thead.appendChild(trHead);
+
+    state.rows.forEach((r) => {
+      const tr = document.createElement("tr");
+      state.selectedFields.forEach((field) => {
+        const td = document.createElement("td");
+        td.textContent = r[field.key] || "";
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function createSqlSnippet() {
+    const scenario = getScenario();
+    const { selectedPurposeIds, selectedFields } = state;
+
+    const purposeById = new Map(scenario.purposeCards.map((c) => [c.id, c]));
+    const purposeLabels = selectedPurposeIds.map((id) => purposeById.get(id)?.label || id);
+
+    const lines = [];
+    lines.push("-- Maqsad: " + (purposeLabels.length ? purposeLabels.join(", ") : "aniqlanmagan"));
+
+    lines.push(`CREATE TABLE ${scenario.key} (`);
+    const cols = selectedFields.map((f) => {
+      return `  ${f.key} ${f.sqlType}`;
+    });
+    lines.push(cols.join(",\n"));
+    lines.push(");");
+    return lines.join("\n");
+  }
+
+  function makeLearnedText() {
+    const scenario = getScenario();
+
+    const purposeById = new Map(scenario.purposeCards.map((c) => [c.id, c]));
+    const selectedPurposeLabels = state.selectedPurposeIds.map((id) => purposeById.get(id)?.label || id);
+
+    const purposeRecs = new Set(scenario.recommendedPurposeIds || []);
+    const recCount = selectedPurposeLabels.filter((_, idx) => purposeRecs.has(state.selectedPurposeIds[idx])).length;
+
+    const selectedFieldLabels = state.selectedFields.map((f) => f.label);
+    const fieldRecs = new Set(scenario.recommendedFieldIds || []);
+    const fieldRecCount = state.selectedFields.filter((f) => fieldRecs.has(f.id)).length;
+
+    const learned = [];
+    learned.push(`Siz maqsadni aniqladingiz: ${selectedPurposeLabels.length ? selectedPurposeLabels.join(", ") : "—"}.`);
+    learned.push(`Maydon tanladingiz: ${selectedFieldLabels.length ? selectedFieldLabels.join(", ") : "—"}.`);
+    learned.push(`Jadvalga ${state.rows.length} ta qator qo‘shdingiz.`);
+
+    const friendly = `Tavsiya bo‘yicha: maqsaddan ${recCount}/${(scenario.recommendedPurposeIds || []).length} ta, maydondan ${fieldRecCount}/${(scenario.recommendedFieldIds || []).length} ta.`;
+    return learned.join(" ") + "\n" + friendly;
+  }
+
+  function stage4Start() {
+    const scenario = getScenario();
+
+    const purposeById = new Map(scenario.purposeCards.map((c) => [c.id, c]));
+    const selectedPurposeLabels = state.selectedPurposeIds.map((id) => purposeById.get(id)?.label || id);
+
+    $("summaryLocation").textContent = scenario.name;
+    $("summaryPurpose").textContent = selectedPurposeLabels.length ? selectedPurposeLabels.join(", ") : "—";
+    $("summaryFields").textContent = state.selectedFields.length
+      ? state.selectedFields.map((f) => f.label).join(", ")
+      : "—";
+    $("summaryRows").textContent = `${state.rows.length} ta qator`;
+
+    $("learnedText").textContent = makeLearnedText();
+    $("sqlSnippet").textContent = createSqlSnippet();
+
+    const recPurposeCount = selectedPurposeLabels.filter((_, idx) =>
+      (scenario.recommendedPurposeIds || []).includes(state.selectedPurposeIds[idx])
+    ).length;
+
+    const recFieldCount = state.selectedFields.filter((f) =>
+      (scenario.recommendedFieldIds || []).includes(f.id)
+    ).length;
+
+    const lines = [];
+    lines.push(`Siz tanlagan maqsadlar DB nimaga kerakligini bildiradi.`);
+    lines.push(`Tavsiya qilingan maqsadlardan ${recPurposeCount} ta sizda bor.`);
+    lines.push(`Tavsiya qilingan maydonlardan ${recFieldCount} ta tanladingiz.`);
+
+    const tips = scenario.tips || [];
+    lines.push(...tips);
+    $("tipsText").textContent = lines.join("\n");
+
+    $("finalTitle").textContent = "Ajoyib! Siz o‘rgandingiz.";
+    updateStageButtons();
+    showStage(4);
+  }
+
+  function attachDragDropHandlers() {
+    $("locationDrop").addEventListener("dragover", (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+    });
+    $("locationDrop").addEventListener("drop", (e) => {
+      e.preventDefault();
+      const txt = e.dataTransfer.getData("text/plain");
+      if (!txt) return;
+      try {
+        const payload = JSON.parse(txt);
+        if (payload.type !== "location") return;
+        const idx = scenarios.findIndex((s) => s.key === payload.key);
+        if (idx >= 0) {
+          state.locationIndex = idx;
+          setLocationChip();
+          $("startFromStage0Btn").disabled = false;
+        }
+      } catch {
+        // ignore
+      }
+    });
+
+    $("purposeDrop").addEventListener("dragover", (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "copy";
+    });
+    $("purposeDrop").addEventListener("drop", (e) => {
+      e.preventDefault();
+      const txt = e.dataTransfer.getData("text/plain");
+      if (!txt) return;
+      try {
+        const payload = JSON.parse(txt);
+        if (payload.type === "purposeCard") addPurposeFromDrag(payload.id);
+      } catch {
+        // ignore
+      }
+    });
+
+    $("fieldDrop").addEventListener("dragover", (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "copy";
+    });
+    $("fieldDrop").addEventListener("drop", (e) => {
+      e.preventDefault();
+      const txt = e.dataTransfer.getData("text/plain");
+      if (!txt) return;
+      try {
+        const payload = JSON.parse(txt);
+        if (payload.type === "fieldCard") addFieldFromDrag(payload.fieldId);
+      } catch {
+        // ignore
+      }
+    });
+
+    $("trashZone").addEventListener("dragover", (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+    });
+    $("trashZone").addEventListener("drop", (e) => {
+      e.preventDefault();
+      const txt = e.dataTransfer.getData("text/plain");
+      if (!txt) return;
+      try {
+        const payload = JSON.parse(txt);
+        if (payload.kind === "selectedField") {
+          removeFieldById(payload.fieldId);
+          $("trashZone").classList.remove("shake");
+          void $("trashZone").offsetWidth;
+          $("trashZone").classList.add("shake");
+        }
+      } catch {
+        // ignore
+      }
+    });
+  }
+
+  function initStage0() {
+    const list = $("locationList");
+    list.innerHTML = "";
+    scenarios.forEach((s) => list.appendChild(createLocationDraggable(s)));
+    setLocationChip();
+    $("startFromStage0Btn").disabled = false;
+    showStage(0);
+  }
+
+  function attachEvents() {
+    $("startFromStage0Btn").addEventListener("click", () => {
+      showSituationAndStage1();
+    });
+
+    $("toStage2Btn").addEventListener("click", () => {
+      stage2Start();
+    });
+
+    $("toStage3Btn").addEventListener("click", () => {
+      if (state.selectedFields.length < 2) return;
+      stage3Start();
+    });
+
+    $("addRowBtn").addEventListener("click", () => addRow());
+
+    $("clearRowsBtn").addEventListener("click", () => {
+      state.rows = [];
+      renderTable();
+      $("rowsHint").textContent = `Kamida 2 ta qator qo‘shing.`;
+      updateStageButtons();
+    });
+
+    $("toStage4Btn").addEventListener("click", () => {
+      if (state.rows.length < 2) return;
+      stage4Start();
+    });
+
+    $("restartBtn").addEventListener("click", () => {
+      resetRound();
+      state.locationIndex = 0;
+      initStage0();
+    });
+
+    $("nextLocationBtn").addEventListener("click", () => {
+      resetRound();
+      state.locationIndex++;
+      if (state.locationIndex >= scenarios.length) {
+        state.locationIndex = 0;
+      }
+      showSituationAndStage1();
+    });
+
+    $("customFieldInput").addEventListener("input", () => {
+      renderCustomFieldButtonState();
+    });
+    $("addCustomFieldBtn").addEventListener("click", () => addCustomField());
+    renderCustomFieldButtonState();
+
+    updateStageButtons();
+  }
+
+  attachDragDropHandlers();
+  attachEvents();
+  initStage0();
+})();
+</script>
+  </body>
+</html>
+
